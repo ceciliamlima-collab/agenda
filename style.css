@@ -1,0 +1,196 @@
+/* =========================
+   VARIÁVEIS GLOBAIS
+========================= */
+
+:root {
+  --color-primary: #ec4899; /* rosa vibrante */
+  --color-secondary: #fff0f6; /* rosa claro de fundo */
+  --color-bg: #fff5f7; /* fundo geral */
+  --color-text: #831843; /* texto escuro */
+  --color-card-bg: #fcd5e5; /* cartão de compromisso */
+  --color-danger: #be185d; /* botão excluir */
+  
+  --font-base: 'Arial', sans-serif;
+  --radius: 12px;
+  --shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* HEADER E FOOTER */
+
+.app__header,
+.app__footer {
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  text-align: center;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.app__logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* MAIN */
+
+.app__main {
+  padding: 1rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* REGRAS */
+
+.rules {
+  background: var(--color-secondary);
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  border: 1px solid #f9c2de;
+  box-shadow: var(--shadow);
+}
+
+.rules__list {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* FORMULÁRIO */
+
+.agenda {
+  background: var(--color-secondary);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #f9c2de;
+}
+
+.agenda__field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.agenda__field input,
+.agenda__field textarea {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid #f9c2de;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.agenda__field input:focus,
+.agenda__field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 5px rgba(236, 72, 153, 0.5);
+}
+
+.agenda__button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.agenda__button:hover,
+.agenda__button:focus {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* LISTA DE COMPROMISSOS */
+
+.appointments__list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appointments__item {
+  background: var(--color-card-bg);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  transition: transform 0.2s;
+}
+
+.appointments__item:hover {
+  transform: translateY(-3px);
+}
+
+.appointments__details {
+  max-width: 80%;
+}
+
+.appointments__title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.appointments__datetime {
+  font-size: 0.95rem;
+  color: #831843cc;
+}
+
+.appointments__description {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: #831843aa;
+}
+
+.appointments__delete {
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  align-self: center;
+  transition: 0.2s;
+}
+
+.appointments__delete:hover {
+  opacity: 0.85;
+}
+
+/* RESPONSIVO */
+
+@media (min-width: 768px) {
+  .app__main {
+    padding: 2rem;
+  }
+
+  .appointments__item {
+    flex-wrap: nowrap;
+  }
+}

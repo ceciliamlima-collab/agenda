@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaPro | Gestão Inteligente de Compromissos</title>
+  <meta name="description" content="AgendaPro é uma plataforma profissional para organização de compromissos com descrição opcional e regras de negócio integradas.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AgendaPro - Gestão de Compromissos">
+  <meta property="og:description" content="Organize compromissos com data, hora e descrição opcional.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app">
+
+  <header class="app__header">
+    <h1 class="app__logo">📅 AgendaPro</h1>
+  </header>
+
+  <main class="app__main">
+
+    <!-- Regras de Negócio -->
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title" class="rules__title">Regras da Plataforma</h2>
+      <ul class="rules__list">
+        <li>Campos Título, Data e Hora são obrigatórios.</li>
+        <li>Não é permitido cadastrar compromissos em datas passadas.</li>
+        <li>Descrição é opcional.</li>
+      </ul>
+    </section>
+
+    <!-- Formulário -->
+    <section class="agenda" aria-labelledby="agenda-title">
+      <h2 id="agenda-title" class="agenda__title">Novo Compromisso</h2>
+
+      <form id="agendaForm" class="agenda__form" novalidate>
+
+        <div class="agenda__field">
+          <label for="title">Título *</label>
+          <input type="text" id="title" required>
+        </div>
+
+        <div class="agenda__field">
+          <label for="date">Data *</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="agenda__field">
+          <label for="time">Hora *</label>
+          <input type="time" id="time" required>
+        </div>
+
+        <div class="agenda__field">
+          <label for="description">Descrição (opcional)</label>
+          <textarea id="description" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="agenda__button">
+          Adicionar Compromisso
+        </button>
+
+      </form>
+    </section>
+
+    <!-- Lista -->
+    <section class="appointments" aria-labelledby="appointments-title">
+      <h2 id="appointments-title" class="appointments__title">
+        Compromissos Agendados
+      </h2>
+      <ul id="appointmentsList" class="appointments__list" aria-live="polite"></ul>
+    </section>
+
+  </main>
+
+  <footer class="app__footer">
+    <p>&copy; 2026 AgendaPro. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
